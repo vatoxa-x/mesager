@@ -1,0 +1,111 @@
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-main: #f8fafc;
+    --accent: #38bdf8;
+    --input-bg: #334155;
+}
+
+body { 
+    font-family: 'Segoe UI', system-ui, sans-serif; 
+    background: var(--bg-color); 
+    color: var(--text-main);
+    display: flex; 
+    flex-direction: column; 
+    height: 100vh; 
+    margin: 0; 
+}
+
+/* Контейнер сообщений */
+.chat-container { 
+    flex: 1; 
+    overflow-y: auto; 
+    padding: 15px; 
+    display: flex; 
+    flex-direction: column-reverse; /* Новые сообщения внизу */
+    gap: 10px;
+}
+
+/* Пузырь сообщения */
+.msg { 
+    background: var(--card-bg); 
+    padding: 12px 16px; 
+    border-radius: 18px 18px 18px 4px; 
+    width: fit-content; 
+    max-width: 85%; 
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.05);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.msg b { color: var(--accent); display: block; font-size: 0.85em; margin-bottom: 4px; }
+
+/* Нижняя панель ввода */
+.form-area { 
+    background: var(--card-bg); 
+    padding: 15px; 
+    border-top: 1px solid #334155;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+input { 
+    background: var(--input-bg);
+    border: 1px solid #475569;
+    color: white;
+    padding: 12px; 
+    border-radius: 8px; 
+    outline: none;
+}
+
+input[name="user"] { width: 80px; flex-shrink: 0; }
+input[name="text"] { flex-grow: 1; }
+
+button { 
+    background: var(--accent); 
+    color: #0f172a; 
+    font-weight: bold;
+    border: none;
+    padding: 0 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+button:hover { opacity: 0.9; }
+
+/* АДАПТАЦИЯ ПОД МОБИЛКИ */
+@media (max-width: 600px) {
+    .form-area { padding: 10px; }
+    
+    form {
+        flex-wrap: wrap; /* Позволяет переносить элементы на новую строку */
+    }
+    
+    input[name="user"] {
+        width: 100%; /* На мобилках имя сверху на всю ширину */
+        order: 1;
+    }
+    
+    input[name="text"] {
+        flex: 1; /* Поле текста и кнопка в один ряд */
+        order: 2;
+    }
+    
+    button {
+        order: 3;
+        padding: 12px;
+    }
+
+    .msg { max-width: 90%; }
+}

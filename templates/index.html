@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Python Messenger</title>
+
+    <!-- Автообновление страницы каждые 5 секунд, так как JS запрещен -->
+    <meta http-equiv="refresh" content="5">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+
+<div class="chat-container">
+    {% for user, text in messages %}
+    <div class="msg">
+        <b>{{ user }}</b>
+        {{ text }}
+    </div>
+    {% endfor %}
+</div>
+
+<div class="form-area">
+    <form method="post">
+        <input type="text" name="user" placeholder="Имя" style="width: 20%;">
+        <input type="text" name="text" placeholder="Сообщение..." required autofocus>
+        <button type="submit">Отправить</button>
+    </form>
+    <p style="font-size: 10px; color: gray;">Обновляется автоматически каждые 5 сек.</p>
+</div>
+
+</body>
+</html>
